@@ -9936,7 +9936,7 @@ __metadata:
     typescript: "npm:^6.0.3"
     wisetrack: "npm:^2.5.0"
   peerDependencies:
-    react: ">=19.1.0"
+    react: ">=19.1.1"
     react-native: ">=0.82.0"
     wisetrack: ^2.5.0
   peerDependenciesMeta:

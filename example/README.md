@@ -25,7 +25,7 @@ Open [localhost:5173](http://localhost:5173/). Vite resolves the web adapter to 
 
 ## Android
 
-Install JDK 17, Android SDK Platform 36, Build-Tools 36.0.0, NDK 28.2.13676358, CMake 3.22.1, and Platform-Tools. Start an emulator from Android Studio or connect a device with USB debugging enabled. Set `ANDROID_HOME` to your Android SDK directory.
+Install JDK 17, Android SDK Platform 36, Build-Tools 36.0.0, NDK 27.0.12077973, CMake 3.22.1, and Platform-Tools. Start an emulator from Android Studio or connect a device with USB debugging enabled. Set `ANDROID_HOME` to your Android SDK directory.
 
 ```sh
 yarn example android             # play → playstore
@@ -36,9 +36,17 @@ yarn example android:other       # other → other
 
 The flavor sets the initial Android store. You can pick a different store in the SDK configuration card before initializing WiseTrack. All variants use `wisetrackreactnative.example` as the application ID, so installing another variant replaces the installed one. `yarn example build:android` builds all Android flavors for ARM64.
 
+If Google Maven is unreachable or returns 404 for the Android Gradle Plugin, opt in to the Myket mirror for the example:
+
+```sh
+WISETRACK_USE_MYKET_MAVEN=1 yarn example build:android
+```
+
+Set the same environment variable for any of the flavor run commands above.
+
 ## iOS
 
-Install Xcode 27.2 and a Simulator runtime to match the example's CI toolchain. Install the Ruby and CocoaPods dependencies from the example's Gemfile.
+Install Xcode 27.2 and a Simulator runtime. Install the Ruby and CocoaPods dependencies from the example's Gemfile.
 
 ```sh
 cd example

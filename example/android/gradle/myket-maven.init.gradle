@@ -1,0 +1,33 @@
+if (System.getenv('WISETRACK_USE_MYKET_MAVEN') != '1') {
+    return
+}
+
+def mirrorUrl = 'https://maven.myket.ir/'
+
+// An init script reaches the React Native Gradle plugin's included build.
+gradle.beforeProject { project ->
+    switch (project.rootProject.name) {
+        case 'wisetrackreactnative.example':
+            project.repositories {
+                exclusiveContent {
+                    forRepository {
+                        maven { url = mirrorUrl }
+                    }
+                    filter {
+                        includeGroupByRegex 'androidx\\..*'
+                        includeModule 'com.android.tools.build', 'aapt2'
+                    }
+                }
+            }
+            break
+        case 'gradle-plugin-root':
+            project.repositories.maven {
+                url = mirrorUrl
+                content {
+                    includeGroupByRegex 'com\\.android(\\..*)?'
+                    includeGroup 'com.google.testing.platform'
+                }
+            }
+            break
+    }
+}

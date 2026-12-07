@@ -4,7 +4,7 @@
   "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build:android": {
-      "env": ["ANDROID_HOME"],
+      "env": ["ANDROID_HOME", "WISETRACK_USE_MYKET_MAVEN"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/package.json",

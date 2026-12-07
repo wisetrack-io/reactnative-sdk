@@ -8,7 +8,9 @@ buildscript {
         kotlinVersion = "2.2.0"
     }
     repositories {
-        maven { url 'https://maven.myket.ir/' }
+        if (System.getenv('WISETRACK_USE_MYKET_MAVEN') == '1') {
+            maven { url 'https://maven.myket.ir/' }
+        }
         google()
         mavenCentral()
     }

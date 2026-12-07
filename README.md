@@ -2,8 +2,6 @@
 
 Official React Native SDK for [WiseTrack](https://wisetrack.io): attribution and analytics for Android, iOS and web, with a provider, hooks and full TypeScript types.
 
-It uses WiseTrack Android SDK `io.wisetrack.sdk:core` 3.2.0, iOS SDK `WiseTrackLib` 3.0.0, and the standalone JavaScript SDK `wisetrack` 2.5.0 or later within major version 2. These releases isolate Sandbox and Production tracking data.
-
 ## Table of contents
 
 - [Features](#features)
@@ -31,7 +29,6 @@ It uses WiseTrack Android SDK `io.wisetrack.sdk:core` 3.2.0, iOS SDK `WiseTrackL
 - Deeplink and deferred-deeplink listeners, plus push-token forwarding for uninstall detection.
 - Consent controls, tracking-permission support on iOS, platform store settings, and configurable logs.
 - React provider and hooks, with direct `WiseTrack` methods available without React components.
-- MIT-licensed React Native bridge; the underlying WiseTrack SDKs are proprietary and licensed separately.
 
 ## Requirements
 
@@ -67,7 +64,7 @@ An app for children should remove the advertising-ID permission:
 <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
 ```
 
-For Google Play releases, include data handled by WiseTrack in the app's Data safety answers. The Android SDK can send device or other IDs (including the Advertising ID, an app-scoped install ID, and the Firebase installation ID if enabled), app interactions such as events, screens and sessions, app and device information, and install referrer data. It can also send a push token if your app passes one with `setFCMToken()`. Data is sent over HTTPS. Only report features and data that your app actually uses, and verify these disclosures against the WiseTrack Android SDK policy before submitting the store listing.
+For Google Play releases, include data handled by WiseTrack in the app's Data safety answers. The Android SDK can send device or other IDs (including the Advertising ID, an app-scoped install ID, and the Firebase installation ID if enabled), app interactions such as events, screens and sessions, app and device information, and install referrer data.
 
 Google Play's SDK and Families policies apply to third-party SDKs too. The WiseTrack SDK guide says not to use the SDK in apps made for children because it uses the Advertising ID. In mixed-audience apps, follow Google Play's Families policy and start tracking only for eligible users. To delay tracking until your app has obtained any required consent, set `startTrackerAutomatically: false` and call `startTracking()` after consent.
 
@@ -75,7 +72,7 @@ See Google's [SDK requirements](https://support.google.com/googleplay/android-de
 
 ### iOS
 
-The React Native podspec uses `spm_dependency` to link the bridge against [the WiseTrack Swift package](https://github.com/wisetrack-io/ios-sdk-spm). The WiseTrack native iOS SDK provides its own `PrivacyInfo.xcprivacy` manifest. In Xcode, add `https://github.com/wisetrack-io/ios-sdk-spm.git` with the **Exact Version** rule at `3.0.0` and assign the `WiseTrackLib` product to the **app target**. Xcode then embeds the dynamic framework in the app bundle. Keep this version in sync when upgrading. Remove any older `pod 'WiseTrackLib'` declaration and reinstall Pods. CocoaPods handles React Native autolinking and Codegen.
+The React Native podspec uses `spm_dependency` to link the bridge against [the WiseTrack Swift package](https://github.com/wisetrack-io/ios-sdk-spm). The WiseTrack native iOS SDK provides its own `PrivacyInfo.xcprivacy` manifest. In Xcode, add `https://github.com/wisetrack-io/ios-sdk-spm.git` with the **Exact Version** rule at `3.0.0` and assign the `WiseTrackLib` product to the **app target**. Xcode then embeds the dynamic framework in the app bundle. Keep this version in sync when upgrading.
 
 Add to `Info.plist`:
 
@@ -300,15 +297,6 @@ const remove = WiseTrack.addLogListener((level, message) => {
   console.log(`[WiseTrack ${level}] ${message}`);
 });
 ```
-
-| What you see | Meaning |
-|---|---|
-| `SDK Config set`, then `SDK Authentication set` | Init succeeded. `WiseTrack.isInitialized()` now resolves `true`. |
-| `Configuration failed: Application version not found or mismatch` | No app version in the panel matches this build's version, package name, store and framework (`react_native`). |
-| `Configuration failed: SDK config not found` | This package version is not registered on the WiseTrack server yet. Contact WiseTrack support. |
-| `The native module of 'wisetrack-react-native' was not found` | Rebuild the app after installing. On iOS run `pod install`. Expo Go is not supported. |
-
-`isInitialized` from `useWiseTrack()` means the native SDK was started. It does not wait for the server; use the log lines or `wiseTrack.isInitialized()` for that.
 
 ## API
 
