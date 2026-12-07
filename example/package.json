@@ -1,0 +1,46 @@
+{
+  "name": "wisetrack-react-native-example",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android --mode playDebug --extra-params \"-Pandroid.enableJetifier=false\"",
+    "android:cafebazaar": "react-native run-android --mode cafebazaarDebug --extra-params \"-Pandroid.enableJetifier=false\"",
+    "android:myket": "react-native run-android --mode myketDebug --extra-params \"-Pandroid.enableJetifier=false\"",
+    "android:other": "react-native run-android --mode otherDebug --extra-params \"-Pandroid.enableJetifier=false\"",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "web": "vite --config vite.config.mts",
+    "build:android": "react-native build-android --tasks assemblePlayDebug,assembleCafebazaarDebug,assembleMyketDebug,assembleOtherDebug --extra-params \"--no-daemon --console=plain -Pandroid.enableJetifier=false -PreactNativeArchitectures=arm64-v8a\"",
+    "build:web": "yarn run -T prepare && vite build --config vite.config.mts",
+    "build:ios": "react-native build-ios --mode Debug --buildFolder build/derived && test -f ios/build/derived/Build/Products/Debug-iphonesimulator/WisetrackReactNativeExample.app/Frameworks/WiseTrackLib.framework/WiseTrackLib",
+    "postinstall": "node scripts/ensure-credentials.js"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-native": "0.88.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/babel-preset": "0.88.0",
+    "@react-native/jest-preset": "0.88.0",
+    "@react-native/metro-config": "0.88.0",
+    "@react-native/typescript-config": "0.88.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react-dom": "19.3.0",
+    "react-native-builder-bob": "^0.44.1",
+    "react-native-monorepo-config": "^0.4.0",
+    "react-native-web": "^0.21.4",
+    "vite": "^8.3.8",
+    "wisetrack": "^2.5.0"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  }
+}

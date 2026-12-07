@@ -1,0 +1,41 @@
+ext.WiseTrackReactNative = [
+  minSdkVersion: 24,
+  compileSdkVersion: 36
+]
+
+ext.getExtOrDefault = { prop ->
+  if (rootProject.ext.has(prop)) {
+    return rootProject.ext.get(prop)
+  }
+
+  return WiseTrackReactNative[prop]
+}
+
+
+apply plugin: "com.android.library"
+
+if (project.extensions.findByName("kotlin") == null) {
+  apply plugin: "kotlin-android"
+}
+
+
+apply plugin: "com.facebook.react"
+
+android {
+  namespace "io.wisetrack.reactnative"
+
+  compileSdkVersion getExtOrDefault("compileSdkVersion")
+
+  defaultConfig {
+    minSdkVersion getExtOrDefault("minSdkVersion")
+  }
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+
+  // The native WiseTrack SDK, from Maven Central. Declared with `api` so its
+  // version constraints reach the app: a non-Google-Play build can then add
+  // `io.wisetrack.sdk:core-tools` without a version and get the matching one.
+  api "io.wisetrack.sdk:core:3.2.0"
+}
