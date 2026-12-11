@@ -42,7 +42,7 @@ const { mockWeb } = jest.requireMock<{
 }>('wisetrack');
 
 const payload = {
-  sdkVersion: '3.0.0',
+  sdkVersion: '3.1.0',
   appToken: 'token',
   clientSecret: 'secret',
   userEnvironment: 'sandbox',
@@ -62,7 +62,7 @@ beforeEach(() => {
 describe('web module', () => {
   it('starts the web SDK as react_native, with URL screen tracking off', async () => {
     await webModule.initSdk(payload);
-    expect(mockWeb.sdkVersion).toHaveBeenCalledWith('3.0.0');
+    expect(mockWeb.sdkVersion).toHaveBeenCalledWith('3.1.0');
     expect(mockWeb.sdkVersion.mock.invocationCallOrder[0]).toBeLessThan(
       mockWeb.instance.init!.mock.invocationCallOrder[0]!
     );

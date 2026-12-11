@@ -23,7 +23,7 @@ Pod::Spec.new do |s|
 
   spm_dependency(s,
     url: 'https://github.com/wisetrack-io/ios-sdk-spm.git',
-    requirement: { kind: 'exactVersion', version: '3.0.0' },
+    requirement: { kind: 'exactVersion', version: '3.0.1' },
     products: ['WiseTrackLib']
   )
 

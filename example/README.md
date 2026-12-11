@@ -57,7 +57,7 @@ open -a Simulator
 yarn example ios
 ```
 
-React Native autolinking and Codegen use CocoaPods. Xcode resolves `ios-sdk-spm` version `3.0.0` through SwiftPM. The example's app target already links the package product so Xcode embeds `WiseTrackLib.framework` at build time. Open `example/ios/WisetrackReactNativeExample.xcworkspace` for native debugging.
+React Native autolinking and Codegen use CocoaPods. Xcode resolves `ios-sdk-spm` through SwiftPM. The example's app target already links the package product so Xcode embeds `WiseTrackLib.framework` at build time. Open `example/ios/WisetrackReactNativeExample.xcworkspace` for native debugging.
 
 `yarn example build:ios` builds for Simulator and checks that the framework is present in the app bundle.
 

@@ -37,5 +37,5 @@ dependencies {
   // The native WiseTrack SDK, from Maven Central. Declared with `api` so its
   // version constraints reach the app: a non-Google-Play build can then add
   // `io.wisetrack.sdk:core-tools` without a version and get the matching one.
-  api "io.wisetrack.sdk:core:3.2.0"
+  api "io.wisetrack.sdk:core:3.2.1"
 }

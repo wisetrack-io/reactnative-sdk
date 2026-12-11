@@ -72,7 +72,7 @@ See Google's [SDK requirements](https://support.google.com/googleplay/android-de
 
 ### iOS
 
-The React Native podspec uses `spm_dependency` to link the bridge against [the WiseTrack Swift package](https://github.com/wisetrack-io/ios-sdk-spm). The WiseTrack native iOS SDK provides its own `PrivacyInfo.xcprivacy` manifest. In Xcode, add `https://github.com/wisetrack-io/ios-sdk-spm.git` with the **Exact Version** rule at `3.0.0` and assign the `WiseTrackLib` product to the **app target**. Xcode then embeds the dynamic framework in the app bundle. Keep this version in sync when upgrading.
+The React Native podspec uses `spm_dependency` to link the bridge against [the WiseTrack Swift package](https://github.com/wisetrack-io/ios-sdk-spm). The WiseTrack native iOS SDK provides its own `PrivacyInfo.xcprivacy` manifest. In Xcode, add `https://github.com/wisetrack-io/ios-sdk-spm.git` with the **Exact Version** rule at `3.0.1` and assign the `WiseTrackLib` product to the **app target**. Xcode then embeds the dynamic framework in the app bundle. Keep this version in sync when upgrading.
 
 Add to `Info.plist`:
 
@@ -100,7 +100,7 @@ Add to `Info.plist`:
 With [React Native for Web](https://necolas.github.io/react-native-web/), this package imports the standalone `wisetrack` npm SDK directly. It is an optional peer dependency so mobile-only apps can omit it. In a web app, install it alongside `wisetrack-react-native`:
 
 ```sh
-npm install react-native-web react-dom 'wisetrack@^2.5.0'
+npm install react-native-web react-dom 'wisetrack@^2.5.1'
 ```
 
 Web has no app version to read, so pass it in the config as `web.appVersion`. The panel's web app version uses the site's host name as its package name (`localhost` while developing).

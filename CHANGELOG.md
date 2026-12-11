@@ -2,9 +2,11 @@
 
 The major version follows the major version of the WiseTrack Android SDK, as the Flutter plugin's does. Minor and patch releases are changes to this package.
 
-| wisetrack-react-native | Android SDK (`io.wisetrack.sdk:core`) | iOS SDK (`WiseTrackLib`) | Web SDK (`wisetrack`) |
-|---|---|---|---|
-| 3.0.0 | 3.2.0 | 3.0.0 via SwiftPM | ^2.5.0 |
+## 3.1.0
+
+- Release `wisetrack-react-native` 3.1.0.
+- Update platform SDKs: Android 3.2.1, iOS 3.0.1 via SwiftPM, and Web `wisetrack` ^2.5.1.
+- Update the SDK version reported by the React Native package to 3.1.0.
 
 ## 3.0.0
 

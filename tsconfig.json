@@ -28,5 +28,6 @@
     "target": "ESNext",
     "types": ["jest"],
     "verbatimModuleSyntax": true
-  }
+  },
+  "exclude": ["node_modules", "public-repo"]
 }

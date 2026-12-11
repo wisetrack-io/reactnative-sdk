@@ -26,6 +26,6 @@ export default defineConfig([
     },
   },
   {
-    ignores: ['node_modules/', 'lib/', 'example/dist/', '.yarn/'],
+    ignores: ['node_modules/', 'lib/', 'example/dist/', '.yarn/', 'public-repo/'],
   },
 ]);

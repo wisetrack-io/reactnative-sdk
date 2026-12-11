@@ -1743,7 +1743,7 @@ PODS:
   - ReactNativeDependencies (0.88.0)
   - SocketRocket (0.7.1):
     - ReactNativeDependencies
-  - WiseTrackReactNative (3.0.0):
+  - WiseTrackReactNative (3.1.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety

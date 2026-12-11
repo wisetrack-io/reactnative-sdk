@@ -1,6 +1,6 @@
 {
   "name": "wisetrack-react-native",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Official React Native SDK for WiseTrack: attribution and analytics for Android, iOS and web, with a provider, hooks and full TypeScript types.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -27,6 +27,9 @@
     "!android/gradlew",
     "!android/gradlew.bat",
     "!android/local.properties",
+    "!example/**",
+    "!public-repo/**",
+    "!**/build/**",
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
@@ -93,12 +96,12 @@
     "react-test-renderer": "19.3.0",
     "turbo": "^2.11.10",
     "typescript": "^6.0.3",
-    "wisetrack": "^2.5.0"
+    "wisetrack": "^2.5.1"
   },
   "peerDependencies": {
     "react": ">=19.1.1",
     "react-native": ">=0.82.0",
-    "wisetrack": "^2.5.0"
+    "wisetrack": "^2.5.1"
   },
   "peerDependenciesMeta": {
     "wisetrack": {
@@ -161,11 +164,13 @@
     "preset": "@react-native/jest-preset",
     "modulePathIgnorePatterns": [
       "<rootDir>/example/node_modules",
-      "<rootDir>/lib/"
+      "<rootDir>/lib/",
+      "<rootDir>/public-repo/"
     ],
     "testPathIgnorePatterns": [
       "/node_modules/",
       "<rootDir>/lib/",
+      "<rootDir>/public-repo/",
       ".test-d.ts$"
     ]
   }

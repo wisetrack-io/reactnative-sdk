@@ -38,7 +38,7 @@
     "react-native-monorepo-config": "^0.4.0",
     "react-native-web": "^0.21.4",
     "vite": "^8.3.8",
-    "wisetrack": "^2.5.0"
+    "wisetrack": "^2.5.1"
   },
   "engines": {
     "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
